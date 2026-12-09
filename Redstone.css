@@ -1656,7 +1656,7 @@ h2{
     transform: rotate(-90deg);
     width: 100%;
     font-family: 'Place';
-    font-size: min(2vw,18px);
+    font-size: min(1.88vw,18px);
     white-space: nowrap;
 }
 
