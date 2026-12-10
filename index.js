@@ -117,9 +117,10 @@ function positionToggle(ytVid, toggle, onoff) {
   })
 }
 let vidOn = false;
-function videoOnAnimation(video, vidtype, ytvid, ytvidclass, playbtn) {
+function videoOnAnimation(video, vidtype, ytvid, ytvidclass, playbtn, monVidOn) {
   vidtype.forEach(video => {
-    videoOff(video, vidtype);
+    if(video.classList.contains(monVidOn)){}
+    else videoOff(video, vidtype);
   });
   video.style.zIndex = 3;
   ytvid.classList.add(ytvidclass);
@@ -204,12 +205,11 @@ function scroll2Montage(target) {
     behavior: 'smooth'
   });
   montVideos.forEach(video => {
-    videoOff(video, montVideos);
     if(video.classList.contains(target)) {
       const playBtn = video.querySelector('.playbtn');
       const ytVid = video.querySelector('.ytvid');
       let ytvidClass = "mytvidon";
-      videoOnAnimation(video, montVideos, ytVid, ytvidClass, playBtn);
+      videoOnAnimation(video, montVideos, ytVid, ytvidClass, playBtn, target);
     }
   })
 }
