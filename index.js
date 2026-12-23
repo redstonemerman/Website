@@ -274,6 +274,8 @@ const wa = document.getElementById('wa');
 const an = document.getElementById('an');
 const la = document.getElementById('la');
 const sf = document.getElementById('sf');
+// Arabia
+const ks = document.getElementById('ks');
 // city lightboxes
 // TX
 const aus = document.getElementById('austin');
@@ -287,6 +289,8 @@ const wac = document.getElementById('waco');
 const ana = document.getElementById('anaheim');
 const los = document.getElementById('losangeles');
 const saf = document.getElementById('sanfran');
+// Arabia
+const ksa = document.getElementById('saudi');
 // city key maps
 const TXcityMap = [
   {button: au, city: aus},
@@ -302,13 +306,18 @@ const CAcityMap = [
   {button: la, city: los},
   {button: sf, city: saf}
 ]
+const ArabiaMap = [
+  {button: ks, city: ksa}
+]
 const cityMaps = [
   {map: TXcityMap, state: texas},
-  {map: CAcityMap, state: cali}
+  {map: CAcityMap, state: cali},
+  {map: ArabiaMap, state: arabia}
 ]
 const txCities = TXcityMap.map(({city}) => city);
 const caCities = CAcityMap.map(({city}) => city);
-const cities = [... txCities, ... caCities];
+const arCities = ArabiaMap.map(({city}) => city);
+const cities = [... txCities, ... caCities, ... arCities];
 // key shortcuts
 let cityOpen = false;
 const texasKey = {
@@ -325,11 +334,17 @@ const caliKey = {
   l: los,
   s: saf
 }
+const arabiaKey = {
+  s: ksa
+}
 
 // open cities
 function openCity (city, state) {
   state.style.backgroundColor = 'rgba(0, 0, 0, 0)';
-  const stateImage = state.querySelector('svg')
+  if (state instanceof SVGElement === true) {
+    stateImage = state
+  }
+  else stateImage = state.querySelector('svg')
   stateImage.classList.add('disappear')
   const title = city.querySelector('.citytitle')
   title.classList.add('titleflip')
@@ -553,6 +568,11 @@ document.addEventListener('keydown', (e) => {
   // film open
   if(filmOpen === true) {
     if(e.key === 'Escape') return closeFilm();
+  }
+  // Arabia open
+  else if(arabia.classList.contains('active')){
+    if(e.key === 'Escape') return closeState();
+    else if(arabiaKey[e.key]) return openCity(arabiaKey[e.key], arabia);
   }
   // TX open
   else if(texas.classList.contains('active')){
