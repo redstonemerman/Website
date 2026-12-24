@@ -181,88 +181,93 @@
                         </a>
                     </svg>
                 <!-- ARABIA MAP -->
-                    <svg id="arabia" width="1090" height="850" viewBox="0 0 1090 850">
-                        <image href="MAP/ARABIA-full.png" x="0" y="0"/>
-                        <a href="Personal.html#sel6" id="bahrainb" class="hvs"
-                        onclick="localStorage.setItem('selected', JSON.stringify(['sel6']))">
-                            <image class="og" href="MAP/Arab States/BAHRAIN.png" x="675.25" y="256"/>
-                            <image class="hv" href="MAP/Arab States/BAHRAIN-h.png" x="675.25" y="256"/>
-                            <image href="Misc Pics/Location.png" width="18px" x="671" y="235"/>
-                            <rect width="77" height="18" x="641.5" y="212.8" rx="6" ry="6" opacity="70%"/>
-                            <text font-size="30px" x="643" y="229.8">bahrain</text>
-                            <path fill="transparent"
-                            d="M640 212 L640 280 L720 280 L720 212 L640 212"/>
-                        </a>
-                        <a id="qatarb" class="hvs montb">
-                            <image class="og" href="MAP/Arab States/QATAR.png" x="690" y="262.5"/>
-                            <image class="hv" href="MAP/Arab States/QATAR-h.png" x="690" y="262.5"/>
-                            <image href="Misc Pics/LocationWhite.png" width="18px" x="702" y="292"/>
-                            <rect width="52" height="22" x="685" y="265.8" rx="6" ry="6" opacity="70%"/>
-                            <text font-size="30px" x="687" y="284.8">Qatar</text>
-                            <path fill="transparent"
-                            d="M684 265 L738 265 L738 330 L684 330 L684 265"/>
-                        </a>
-                        <a id="ks" class="hvs">
-                            <image class="og" href="MAP/Arab States/SAUDI.png" x="6"/>
-                            <image class="hv" href="MAP/Arab States/SAUDI-h.png" x="6"/>
-                            <image href="Misc Pics/Location.png" width="18px" x="505" y="305"/>
-                            <rect width="128" height="21" x="450" y="279.8" rx="6" ry="6" opacity="70%"/>
-                            <text font-size="30px" x="452" y="298">SAUDI ARABIA</text>
-                            <path fill="transparent"
-                            d="M101 34 L145 75 L127 79 L125 97 L95 101 L70 130 L22 122 L10 178 L35 178 L130 310
-                            L127 320 L140 340 L187 370 L199 395 L212 420 L210 450 L218 477 L242 510 L290 540
-                            L310 585 L380 670 L382 686 L402 668 L407 636 L430 643 L460 637 L520 645 L550 643
-                            L560 655 L573 654 L580 647 L610 605 L650 585 L765 572 L890 530 L912 440 L888 412
-                            L882 413 L778 401 L730 345 L717 329 L706 330 L690 315 L680 295 L663 265 L665 255
-                            L655 235 L615 200 L602 198 L602 188 L580 160 L550 160 L540 140 L500 135 L430 130
-                            L280 32 L240 15 L187 5 L101 34"/>
-                        </a>
-                        <a id="uaeb" class="hvs montb">
-                            <image class="og" href="MAP/Arab States/UAE.png" x="738.5" y="251.5"/>
-                            <image class="hv" href="MAP/Arab States/UAE-h.png" x="738.5" y="251.5"/>
-                            <image href="Misc Pics/LocationWhite.png" width="18px" x="875" y="290"/>
-                            <rect width="117" height="40" x="825.5" y="245.8" rx="6" ry="6" opacity="70%"/>
-                            <text font-size="30px" x="827.5" y="262.8">United Arab</text>
-                            <text font-size="30px" x="844.5" y="282.8">Emirates</text>
-                            <path fill="transparent"
-                            d="M740 357 L780 400 L880 412 L887 410 L888 395 L898 363 L895 357 L915 352
-                            L905 335 L910 312 L918 320 L927 315 L927 255 L915 258 L855 330 L830 350
-                            L830 343 L820 343 L820 348 L772 345 L760 355 L740 357"/>
-                        </a>
-                        <defs style="transform: translate(75px,450px);">
-                            <mask id="globemaska">
-                                <rect width="100%" height="100%" fill="black"/>
-                                <circle cx="1000" cy="350" r="30" fill="white"/>
-                            </mask>
-                        </defs>
-                        <g class="worldb" style="transform: translate(75px,450px);">
-                            <text id="globetxt" x="967" y="313" style="font-size: 12px;">World Map</text>
-                            <g mask="url(#globemaska)">
-                                <!-- 940 -->
-                                <image href="MAP/globemap.png" height="60px" x="963" y="320"/>
-                                <image href="MAP/globemap.png" height="60px" x="871.653" y="320"/>
-                                <circle id="globestroke" cx="1000" cy="350" r="30" fill="none"
-                                style="stroke-width: 3px;"/>
+                    <div id="araBox">
+                        <svg id="arabia"
+                        width="1090"
+                        height="850"
+                        viewBox="0 0 1090 850">
+                            <image href="MAP/ARABIA-full.png" x="0" y="0"/>
+                            <a href="Personal.html#sel6" id="bahrainb" class="hvs"
+                            onclick="localStorage.setItem('selected', JSON.stringify(['sel6']))">
+                                <image class="og" href="MAP/Arab States/BAHRAIN.png" x="675.25" y="256"/>
+                                <image class="hv" href="MAP/Arab States/BAHRAIN-h.png" x="675.25" y="256"/>
+                                <image href="Misc Pics/Location.png" width="18px" x="671" y="235"/>
+                                <rect width="77" height="18" x="641.5" y="212.8" rx="6" ry="6" opacity="70%"/>
+                                <text font-size="30px" x="643" y="229.8">bahrain</text>
+                                <path fill="transparent"
+                                d="M640 212 L640 280 L720 280 L720 212 L640 212"/>
+                            </a>
+                            <a id="qatarb" class="hvs montb">
+                                <image class="og" href="MAP/Arab States/QATAR.png" x="690" y="262.5"/>
+                                <image class="hv" href="MAP/Arab States/QATAR-h.png" x="690" y="262.5"/>
+                                <image href="Misc Pics/LocationWhite.png" width="18px" x="702" y="292"/>
+                                <rect width="52" height="22" x="685" y="265.8" rx="6" ry="6" opacity="70%"/>
+                                <text font-size="30px" x="687" y="284.8">Qatar</text>
+                                <path fill="transparent"
+                                d="M684 265 L738 265 L738 330 L684 330 L684 265"/>
+                            </a>
+                            <a id="ks" class="hvs">
+                                <image class="og" href="MAP/Arab States/SAUDI.png" x="6"/>
+                                <image class="hv" href="MAP/Arab States/SAUDI-h.png" x="6"/>
+                                <image href="Misc Pics/Location.png" width="18px" x="505" y="305"/>
+                                <rect width="128" height="21" x="450" y="279.8" rx="6" ry="6" opacity="70%"/>
+                                <text font-size="30px" x="452" y="298">SAUDI ARABIA</text>
+                                <path fill="transparent"
+                                d="M101 34 L145 75 L127 79 L125 97 L95 101 L70 130 L22 122 L10 178 L35 178 L130 310
+                                L127 320 L140 340 L187 370 L199 395 L212 420 L210 450 L218 477 L242 510 L290 540
+                                L310 585 L380 670 L382 686 L402 668 L407 636 L430 643 L460 637 L520 645 L550 643
+                                L560 655 L573 654 L580 647 L610 605 L650 585 L765 572 L890 530 L912 440 L888 412
+                                L882 413 L778 401 L730 345 L717 329 L706 330 L690 315 L680 295 L663 265 L665 255
+                                L655 235 L615 200 L602 198 L602 188 L580 160 L550 160 L540 140 L500 135 L430 130
+                                L280 32 L240 15 L187 5 L101 34"/>
+                            </a>
+                            <a id="uaeb" class="hvs montb">
+                                <image class="og" href="MAP/Arab States/UAE.png" x="738.5" y="251.5"/>
+                                <image class="hv" href="MAP/Arab States/UAE-h.png" x="738.5" y="251.5"/>
+                                <image href="Misc Pics/LocationWhite.png" width="18px" x="875" y="290"/>
+                                <rect width="117" height="40" x="825.5" y="245.8" rx="6" ry="6" opacity="70%"/>
+                                <text font-size="30px" x="827.5" y="262.8">United Arab</text>
+                                <text font-size="30px" x="844.5" y="282.8">Emirates</text>
+                                <path fill="transparent"
+                                d="M740 357 L780 400 L880 412 L887 410 L888 395 L898 363 L895 357 L915 352
+                                L905 335 L910 312 L918 320 L927 315 L927 255 L915 258 L855 330 L830 350
+                                L830 343 L820 343 L820 348 L772 345 L760 355 L740 357"/>
+                            </a>
+                            <defs style="transform: translate(75px,450px);">
+                                <mask id="globemaska">
+                                    <rect width="100%" height="100%" fill="black"/>
+                                    <circle cx="1000" cy="350" r="30" fill="white"/>
+                                </mask>
+                            </defs>
+                            <g class="worldb" style="transform: translate(50px,450px);">
+                                <text id="globetxt" x="967" y="313" style="font-size: 12px;">World Map</text>
+                                <g mask="url(#globemaska)">
+                                    <!-- 940 -->
+                                    <image href="MAP/globemap.png" height="60px" x="963" y="320"/>
+                                    <image href="MAP/globemap.png" height="60px" x="871.653" y="320"/>
+                                    <circle id="globestroke" cx="1000" cy="350" r="30" fill="none"
+                                    style="stroke-width: 3px;"/>
+                                </g>
                             </g>
-                        </g>
-                    </svg>
-                    <div id="saudi" class="citybox">
+                        </svg>
+                    </div>
+                    <div id="saudi" class="ctrybox">
                         <div class="cityvlogseven">
-                            <span class="citytitle">Austin Vlogs</span>
-                            <a href="Basketball.html#sel4" class="cityvlog1"
+                            <span class="citytitle">Saudi Arabia Vlogs</span>
+                            <a href="Personal.html#sel4" class="cityvlog1"
                             onclick="localStorage.setItem('selected', JSON.stringify(['sel4']))">
-                                <span class="cvlogt">BU vs UT Basketball</span>
+                                <span class="cvlogt">Saudi Christmas</span>
                                 <div class="citnbox">
-                                    <img class="citn" src="TNS/Basketball/4 - Baylor at Texas.jpg"
-                                    alt="BU vs UT Basketball Thumbnail">
+                                    <img class="citn" src="TNS/Personal/4 - Saudi Christmas.jpg"
+                                    alt="Saudi Christmas Thumbnail">
                                 </div>
                             </a>
-                            <a href="Work.html#sel13" class="cityvlog1"
-                            onclick="localStorage.setItem('selected', JSON.stringify(['sel13']))">
-                                <span class="cvlogt">Cedar Park Work Trip</span>
+                            <a href="Personal.html#sel5" class="cityvlog1"
+                            onclick="localStorage.setItem('selected', JSON.stringify(['sel5']))">
+                                <span class="cvlogt">Desert Camping</span>
                                 <div class="citnbox">
-                                    <img class="citn" src="TNS/Work/13 - It's Alive!.jpg"
-                                    alt="Cedar Park Work Trip Thumbnail">
+                                    <img class="citn" src="TNS/Personal/5 - Arabian Desert Camping.jpg"
+                                    alt="Desert Camping Thumbnail">
                                 </div>
                             </a>
                         <svg class="cityxeven"
@@ -345,12 +350,11 @@
                             <path fill="transparent"
                                 d="M1705 590
                                 L1720 620
-                                
                                 L1765 590
                                 L1760 570
                                 L1740 580
                                 L1725 580
-                                1705 590L"/>
+                                L1705 590"/>
                         </a>
                         <!-- HI -->
                         <a href="Work.html#sel10" class="hvs"

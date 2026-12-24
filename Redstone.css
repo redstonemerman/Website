@@ -153,6 +153,17 @@ h1{
     transform: scale(1);
 }
 
+#araBox{
+    z-index: 10;
+    position: fixed;
+    pointer-events: none;
+    overflow: visible;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
 #arabia{
     transform: translate(12%, 2%) scale(0.1);
     width: 90%;
@@ -404,19 +415,18 @@ h1{
 
 /* STATE POPUPS */
 
-.statebox, .citybox, .sfilmbox{
+.statebox, .citybox, .ctrybox, .sfilmbox{
     display: flex;
     position: fixed;
     width: 100%;
     height: 100%;
     left: 0;
     top: 0;
+    opacity: 0;
     z-index: 10;
     justify-content: center;
     align-items: center;
-    opacity: 0;
     pointer-events: none;
-    transition: opacity 0ms 300ms;
 }
 
 .statebox{
@@ -502,11 +512,28 @@ h1{
     stroke-width: 20px;    
 }
 
-.citybox.active, .sfilmbox.active{
+.citybox{
+    transition: opacity 0ms 300ms, transform 3000ms 0ms;
+}
+
+.ctrybox{
+    backdrop-filter: blur(0px);
+    transition: 300ms;
+}
+
+.citybox.active, .ctrybox.active, .sfilmbox.active{
     opacity: 1;
     pointer-events: all;
     background-color: rgba(0, 0, 0, .4);
-    transition: opacity 0ms 0ms;
+    backdrop-filter: blur(5px);
+}
+
+.citybox.active{
+    transition: 0ms 0ms;
+}
+
+.ctrybox.active{
+    transition: opacity 300ms;
 }
 
 .cityvlogs, .cityvlogseven, .filmvlogs, .filmvlogseven{
@@ -526,6 +553,7 @@ h1{
 }
 
 .citybox.active .cityvlogs, .citybox.active .cityvlogseven,
+.ctrybox.active .cityvlogs, .ctrybox.active .cityvlogseven,
 .sfilmbox.active .filmvlogs, .sfilmbox.active .filmvlogseven{
     transform: translateY(0);
     opacity: 1;

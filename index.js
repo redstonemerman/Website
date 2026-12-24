@@ -204,6 +204,7 @@ function scroll2Montage(target) {
     top: scrollDistance,
     behavior: 'smooth'
   });
+  if(arabia.classList.contains('active')) openMap(world);
   montVideos.forEach(video => {
     if(video.classList.contains(target)) {
       const playBtn = video.querySelector('.playbtn');
@@ -243,7 +244,8 @@ const sx = document.querySelectorAll('.sx');
 
 // open states
 function openState(state) {
-  state.classList.add('active')
+  let stateOpen = state;
+  state.classList.add('active');
   sx.forEach(x => x.classList.add('active'));
 }
 stateButtons.forEach(({button, state}) => {
@@ -291,6 +293,7 @@ const los = document.getElementById('losangeles');
 const saf = document.getElementById('sanfran');
 // Arabia
 const ksa = document.getElementById('saudi');
+const araBox = document.getElementById('araBox');
 // city key maps
 const TXcityMap = [
   {button: au, city: aus},
@@ -341,15 +344,13 @@ const arabiaKey = {
 // open cities
 function openCity (city, state) {
   state.style.backgroundColor = 'rgba(0, 0, 0, 0)';
-  if (state instanceof SVGElement === true) {
-    stateImage = state
+  if (state instanceof SVGElement === false) {
+    stateImage = state.querySelector('svg')
+    stateImage.style.opacity = 0
   }
-  else stateImage = state.querySelector('svg')
-  stateImage.classList.add('disappear')
   const title = city.querySelector('.citytitle')
   title.classList.add('titleflip')
   city.classList.add('active')
-  console.log(title);
   cityOpen = true;
   loopOn = true;
   slideShow(city);
@@ -362,15 +363,13 @@ cityMaps.forEach(({map, state}) => {
   })
 })
 // close cities
-function closeCity() {
-  states.forEach(state => {
-    if(state.classList.contains('active')){
-      state.style.backdropFilter = 'blur(5px)';
-      state.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
-      const stateImgage = state.querySelector('svg')
-      stateImgage.classList.remove('disappear')
-    }
-  })
+function closeCity(stateOn) {
+  stateImage = stateOn.querySelector('svg')
+  if(stateOn.classList.contains('active')){
+    stateOn.style.backdropFilter = 'blur(5px)';
+    stateOn.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+    stateImage.style.opacity = 1
+  }
   cities.forEach(city => {
     const title = city.querySelector('.citytitle')
     title.classList.remove('titleflip')
@@ -382,7 +381,8 @@ function closeCity() {
   cityOpen = false;
 };
 cx.forEach(ex => ex.addEventListener('click', () => {
-  closeCity();
+  let stateBox = ex.parentElement.parentElement.parentElement.parentElement;
+  closeCity(stateBox);
   closeFilm();
 }));
 
@@ -563,7 +563,10 @@ document.addEventListener('keydown', (e) => {
   }
   // city open
   if(cityOpen === true) {
-    if(e.key === 'Escape') return closeCity();
+    if(e.key === 'Escape') {
+      states.forEach(state => closeCity(state));
+      return;
+    }
   }
   // film open
   if(filmOpen === true) {
@@ -571,7 +574,7 @@ document.addEventListener('keydown', (e) => {
   }
   // Arabia open
   else if(arabia.classList.contains('active')){
-    if(e.key === 'Escape') return closeState();
+    if(e.key === 'Escape') return openMap(world);
     else if(arabiaKey[e.key]) return openCity(arabiaKey[e.key], arabia);
   }
   // TX open
@@ -626,9 +629,6 @@ document.addEventListener('keydown', (e) => {
   // toggle world/USA
   else if(usa.classList.contains('active')) {
     if(stateKey[e.key]) return openState(stateKey[e.key]);
-    if(e.key === 'Escape') return openMap(world);
-  }
-  else if(arabia.classList.contains('active')) {
     if(e.key === 'Escape') return openMap(world);
   }
   else if(world.classList.contains('active')) {
